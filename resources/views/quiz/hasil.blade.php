@@ -2,9 +2,15 @@
 
 @section('judul', 'Hasil Quiz '.$modul->judul)
 
+@push('css')
+    @foreach (['ik-bagian', 'ik-quiz'] as $css)
+        <link rel="stylesheet" href="{{ asset("css/{$css}.css") }}?v={{ filemtime(public_path("css/{$css}.css")) }}">
+    @endforeach
+@endpush
+
 @section('isi')
-    <section class="seksi--alt hasil-seksi">
-        <div class="wadah">
+    <section class="seksi seksi--alt">
+        <div class="wadah ik-hasil">
             <article @class(['hasil-kartu', 'hasil-kartu--gagal' => ! $lulus])>
                 <div class="hasil-kartu__lencana">
                     <x-ikon :nama="$lulus ? 'lencana' : 'info'" :ukuran="40" :tebal="1.6" />
@@ -64,6 +70,8 @@
                     </details>
                 @endif
             </article>
+
+            <x-foto berkas="hasil-quiz.jpg" class="ik-hasil__foto" rasio="4 / 5" alt="" />
         </div>
     </section>
 @endsection

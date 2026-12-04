@@ -1,0 +1,44 @@
+/* ==========================================================================
+   ik-modul.css - Daftar Modul dan Detail Materi (mode baca)
+   ========================================================================== */
+
+/* ---------- Daftar modul ---------- */
+.ik-progres { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; padding-bottom: clamp(36px, 5vw, 56px); }
+.ik-progres h2 { margin-top: 14px; font-size: clamp(30px, 3.6vw, 46px); }
+.ik-progres__info p { margin-top: 14px; max-width: 48ch; font-size: 18px; line-height: 1.7; color: var(--ik-teks-redup); }
+.ik-progres__baris { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--ik-teks-redup); }
+.ik-progres__baris strong { font: 700 clamp(44px, 6vw, 72px)/1 var(--ik-font-judul); color: var(--ik-teal); }
+.ik-modul-daftar > .judul-seksi { margin-bottom: 32px; }
+
+/* ---------- Detail materi ---------- */
+.ik-materi-kepala { padding-top: clamp(36px, 5vw, 64px); }
+.ik-materi-kepala h1 { margin-top: 16px; max-width: 18ch; font-size: clamp(36px, 5.4vw, 70px); }
+.ik-materi-kepala .ik-lead { margin-top: 20px; }
+.ik-materi-kepala__foto { margin-top: 40px; border-radius: var(--ik-radius-besar); }
+
+.ik-baca { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-block: clamp(40px, 6vw, 72px) clamp(72px, 10vw, 128px); }
+.ik-baca__sisi { position: sticky; top: calc(var(--ik-nav) + 28px); align-self: start; }
+.ik-baca__urutan { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ik-teal); }
+.ik-segmen { display: flex; gap: 4px; }
+.ik-segmen__bagian { flex: 1; height: 6px; border-radius: 99px; background: var(--ik-garis); }
+.ik-segmen__bagian--isi { background: var(--ik-teal); }
+
+.ik-baca__isi { min-width: 0; max-width: 780px; }
+.materi-pratinjau { margin-bottom: 32px; padding: 14px 18px; border-left: 4px solid var(--ik-teal); background: var(--ik-teal-lembut); font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--ik-teks); }
+.materi-blok__heading { margin: 56px 0 18px; font-size: clamp(26px, 3vw, 38px); }
+.materi-blok__heading:first-child { margin-top: 0; }
+.materi-isi__teks { margin-bottom: 22px; font-size: 19px; line-height: 1.9; color: var(--ik-teks); }
+.materi-isi__teks a { color: var(--ik-teal); text-decoration: underline; text-underline-offset: 3px; word-break: break-word; }
+.materi-blok__gambar { margin: 40px 0; }
+.materi-blok__gambar .gambar-placeholder { border-radius: var(--ik-radius-besar); background: var(--ik-teal-lembut); }
+.materi-blok__gambar img { height: auto; object-fit: contain; }
+.materi-blok__gambar figcaption { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ik-teks-redup); }
+.materi-blok__video { margin: 40px 0; }
+.materi-blok__video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--ik-radius-besar); background: var(--ik-teks); }
+.ik-baca__aksi { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--ik-garis); }
+
+@media (max-width: 900px) {
+    .ik-progres { grid-template-columns: 1fr; gap: 28px; }
+    .ik-baca { grid-template-columns: 1fr; gap: 28px; }
+    .ik-baca__sisi { position: static; }
+}

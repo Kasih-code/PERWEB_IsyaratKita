@@ -1,0 +1,75 @@
+/* ==========================================================================
+   ik-quiz.css - Quiz dan Hasil Quiz
+   ========================================================================== */
+
+/* ---------- Quiz ---------- */
+.ik-quiz { width: min(100% - 2 * var(--jarak-halaman, 24px), 780px); margin-inline: auto; }
+.quiz__kepala { text-align: center; }
+.quiz__kepala h1 { margin-top: 14px; font-size: clamp(30px, 4.4vw, 52px); }
+.quiz__status { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-top: 44px; font-size: 15px; font-weight: 700; color: var(--ik-teks-redup); }
+.quiz__skor { color: var(--ik-teal); }
+.quiz__waktu { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ik-teks); }
+.quiz__waktu--habis { color: var(--ik-bahaya); }
+.quiz__lintasan { height: 8px; margin-top: 12px; border-radius: 99px; background: var(--ik-garis); overflow: hidden; }
+.quiz__isi { height: 100%; border-radius: inherit; background: var(--ik-teal); transition: width .4s var(--ik-ease); }
+
+.quiz__kartu { margin-top: 40px; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--ik-garis); border-radius: var(--ik-radius-besar); background: #fff; }
+.quiz-soal { min-width: 0; margin: 0; padding: 0; border: 0; }
+.quiz-soal + .quiz-soal { margin-top: 40px; }
+.quiz-soal__teks { display: block; width: 100%; padding: 0; font: 700 clamp(22px, 2.8vw, 30px)/1.25 var(--ik-font-judul); color: var(--ik-teks); }
+.quiz-soal__gambar { width: min(100%, 360px); aspect-ratio: 4 / 3; margin-top: 24px; }
+.quiz-soal__gambar img { object-fit: contain; }
+.quiz-soal__pilihan { display: grid; gap: 12px; margin-top: 28px; }
+
+.pilihan {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    padding: 18px 20px; border: 1.5px solid var(--ik-garis); border-radius: 16px;
+    background: #fff; font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--ik-teks);
+    cursor: pointer; transition: border-color .2s, background-color .2s;
+}
+.pilihan:hover { border-color: var(--ik-teal); }
+.pilihan:focus-within { outline: 3px solid rgba(22, 124, 135, .45); outline-offset: 2px; }
+.pilihan:has(input:checked) { background: var(--ik-teal-lembut); border-color: var(--ik-teal); }
+.pilihan__tanda { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid rgba(24, 52, 59, .35); border-radius: 50%; background: #fff; transition: background-color .2s, border-color .2s; }
+.pilihan__tanda::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .15s; }
+.pilihan input:checked + .pilihan__tanda { background: var(--ik-teal); border-color: var(--ik-teal); }
+.pilihan input:checked + .pilihan__tanda::after { transform: scale(1); }
+.pilihan__teks { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.pilihan--gambar .pilihan__tanda { order: -1; }
+.pilihan__gambar { width: 100%; max-width: 240px; height: 160px; object-fit: cover; border-radius: 10px; background: var(--ik-teal-lembut); }
+
+.quiz__galat { margin-top: 18px; padding: 12px 16px; border-radius: 12px; background: var(--ik-bahaya-lembut); font-size: 15px; font-weight: 700; color: #8c2c23; }
+.quiz__aksi { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; }
+.quiz__aksi .tombol[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* ---------- Hasil ---------- */
+.ik-hasil { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 7vw, 110px); align-items: center; }
+.hasil-kartu__lencana { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--ik-teal-lembut); color: var(--ik-teal); }
+.hasil-kartu--gagal .hasil-kartu__lencana { background: var(--ik-garis); color: var(--ik-teks); }
+.ik-hasil h1 { margin-top: 24px; font-size: clamp(44px, 7vw, 90px); }
+.hasil-kartu__teks { margin-top: 16px; max-width: 48ch; font-size: 19px; line-height: 1.7; color: var(--ik-teks-redup); }
+.hasil-skor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--ik-garis); }
+.hasil-skor__label { width: 100%; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ik-teks-redup); }
+.hasil-skor__angka { font: 700 clamp(56px, 8vw, 100px)/1 var(--ik-font-judul); color: var(--ik-teal); }
+.hasil-skor__nilai { padding: 6px 14px; border-radius: 99px; background: var(--ik-hijau-lembut); font-size: 15px; font-weight: 700; color: #1f5b39; }
+.hasil-skor__nilai--rendah { background: var(--ik-bahaya-lembut); color: #8c2c23; }
+.hasil-progres { margin-top: 28px; }
+.hasil-progres__baris { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 15px; }
+.hasil-progres__persen { color: var(--ik-teal); }
+.hasil-kartu__aksi { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+/* REVISI: foto hasil quiz tanpa latar teal (latar dan kotak placeholder dibuat transparan) */
+.ik-hasil__foto { width: 100%; background: transparent; }
+.ik-hasil__foto .ik-foto__kosong { background: transparent; }
+
+.hasil-pembahasan { margin-top: 40px; border-top: 1px solid var(--ik-garis); }
+.hasil-pembahasan summary { padding: 18px 0; font-weight: 700; cursor: pointer; }
+.hasil-pembahasan ol { display: grid; gap: 22px; padding: 0 0 8px 22px; }
+.hasil-pembahasan li { display: grid; gap: 4px; font-size: 16px; line-height: 1.6; color: var(--ik-teks-redup); }
+.hasil-pembahasan li strong { color: var(--ik-teks); }
+.hasil-pembahasan li em { color: var(--ik-teks); }
+
+@media (max-width: 900px) {
+    .ik-hasil { grid-template-columns: 1fr; }
+    .ik-hasil__foto { display: none; }
+}

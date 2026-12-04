@@ -1,0 +1,52 @@
+/* ==========================================================================
+   ik-beranda.css - pernyataan, cerita, tab, kurikulum, ajakan
+   ========================================================================== */
+
+/* ---------- Pernyataan ---------- */
+.ik-pernyataan__teks { margin-top: 24px; max-width: 24em; font: 700 clamp(24px, 3.6vw, 44px)/1.2 var(--ik-font-judul); letter-spacing: -0.01em; color: var(--ik-teks); }
+.ik-pernyataan__teks em { font-style: italic; color: var(--ik-teal); }
+
+/* ---------- Cerita ---------- */
+.ik-cerita { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 8vw, 120px); align-items: center; }
+.ik-cerita__foto { position: relative; padding-bottom: 9%; }
+.ik-cerita__foto-utama { border-radius: var(--ik-radius-besar); }
+.ik-cerita__foto-kedua { position: absolute; right: -9%; bottom: 0; width: 52%; border: 8px solid #fff; border-radius: 20px; }
+.ik-cerita__judul { margin-top: 16px; font-size: var(--ik-t-judul-l); }
+.ik-cerita__teks { margin-top: 20px; max-width: 56ch; font-size: var(--ik-t-isi); line-height: 1.8; color: var(--ik-teks-redup); }
+.ik-cerita__fitur { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 36px; }
+.ik-cerita__fitur > div { padding-top: 18px; border-top: 2px solid var(--ik-teal); }
+.ik-cerita__fitur h3 { font-size: 17px; }
+.ik-cerita__fitur p { margin-top: 8px; font-size: 16px; line-height: 1.7; color: var(--ik-teks-redup); }
+
+/* ---------- Tab ---------- */
+.ik-tab__daftar { display: flex; gap: clamp(20px, 4vw, 44px); margin-top: 36px; border-bottom: 1px solid var(--ik-garis); overflow-x: auto; }
+.ik-tab__daftar [role="tab"] { position: relative; padding: 12px 0; border: 0; background: transparent; font: 700 clamp(15px, 1.4vw, 17px) var(--ik-font-isi); color: var(--ik-teks-redup); white-space: nowrap; }
+.ik-tab__daftar [role="tab"]:hover { color: var(--ik-teks); }
+.ik-tab__daftar [role="tab"][aria-selected="true"] { color: var(--ik-teks); }
+.ik-tab__daftar [role="tab"][aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--ik-teal); }
+.ik-tab__panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; padding-top: clamp(28px, 4vw, 48px); }
+.ik-tab__panel h3 { font: 700 var(--ik-t-judul-m)/1.15 var(--ik-font-judul); }
+.ik-tab__panel p { margin-top: 16px; max-width: 54ch; font-size: var(--ik-t-isi); line-height: 1.8; color: var(--ik-teks-redup); }
+.ik-tab__panel .tombol { margin-top: 24px; }
+
+/* ---------- Kurikulum ---------- */
+.ik-kurikulum__daftar { margin-top: clamp(28px, 4vw, 48px); }
+.ik-kurikulum__aksi { margin-top: 36px; }
+
+/* ---------- Ajakan ---------- */
+.ik-ajakan { position: relative; display: grid; place-items: center; min-height: clamp(380px, 54vh, 560px); overflow: hidden; isolation: isolate; text-align: center; color: #fff; background: var(--ik-teks); }
+.ik-ajakan .ik-ajakan__foto { position: absolute; inset: 0; z-index: -2; border-radius: 0; }
+.ik-ajakan .ik-foto__kosong { background: var(--ik-teks); border: 0; place-items: end end; }
+.ik-ajakan .ik-foto__kosong span { color: rgba(255, 255, 255, .5); }
+.ik-ajakan__tirai { position: absolute; inset: 0; z-index: -1; background: rgba(24, 52, 59, .6); }
+.ik-ajakan__isi { padding-block: 64px; }
+.ik-ajakan .ik-ajakan__judul { max-width: 20ch; margin-inline: auto; font-size: var(--ik-t-judul-xl); color: #fff; }
+.ik-ajakan__teks { max-width: 46ch; margin: 18px auto 30px; font-size: var(--ik-t-isi); line-height: 1.7; color: rgba(255, 255, 255, .94); }
+
+@media (max-width: 900px) {
+    .ik-cerita, .ik-tab__panel { grid-template-columns: 1fr; }
+    .ik-cerita__foto-kedua { right: 0; }
+}
+@media (max-width: 560px) {
+    .ik-cerita__fitur { grid-template-columns: 1fr; }
+}

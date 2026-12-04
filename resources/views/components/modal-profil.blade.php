@@ -1,17 +1,17 @@
 {{--
-    Popup Edit Profil (User). Gaya disamakan dengan Edit Profile Admin.
-    Hanya Nama yang dapat diubah; Alamat Email bersifat baca-saja.
+    Popup Edit Profil (User). Hanya Nama yang dapat diubah; Alamat Email bersifat baca-saja.
     Dibuka dari menu profil di navbar (data-buka-modal="modal-profil").
     Terbuka otomatis jika validasi nama gagal.
 --}}
 @php
     $galatProfil = $errors->getBag('profil');
+    $inisialProfil = mb_strtoupper(mb_substr($penggunaLogin->name, 0, 1));
 @endphp
 
 <div class="modal-latar" id="modal-profil" aria-hidden="true" data-bisa-tutup-latar
      @if ($galatProfil->any()) data-buka-otomatis @endif>
     <div class="modal modal--profil" role="dialog" aria-modal="true" aria-labelledby="judul-profil">
-        <div class="modal-profil__ikon"><x-ikon nama="pengguna-lingkaran" :ukuran="64" :tebal="1.6" /></div>
+        <span class="modal-profil__avatar" aria-hidden="true">{{ $inisialProfil }}</span>
 
         <div class="modal-profil__kepala">
             <h2 id="judul-profil">Edit Profil</h2>

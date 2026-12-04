@@ -2,8 +2,7 @@
     Satu baris modul pada halaman Modul Pembelajaran.
     $modul = ['id','judul','deskripsi','status', 'tombol'?] ; status: terkunci | berjalan | selesai
     - Guest : semua modul terkunci, tombol membuka modal login.
-    - User  : status dari database; tombol mengarah ke detail modul
-              (modul terkunci mengarah ke detail yang akan memberi tahu alasannya).
+    - User  : tombol mengarah ke detail modul.
 --}}
 @props(['modul'])
 
@@ -13,33 +12,34 @@
     $variasiTombol = $status === 'berjalan' ? 'primer' : 'garis';
 @endphp
 
-<article class="baris-modul baris-modul--{{ $status }}" @if ($status === 'berjalan') aria-current="step" @endif>
-    <div class="baris-modul__ikon">
+<article @class(['ik-baris', "ik-baris--{$status}"]) @if ($status === 'berjalan') aria-current="step" @endif>
+    <div class="ik-baris__nomor">
         @if ($status === 'terkunci')
-            <x-ikon nama="kunci" :ukuran="22" />
+            <x-ikon nama="kunci" :ukuran="34" :tebal="1.6" />
         @elseif ($status === 'selesai')
-            <x-ikon nama="centang" :ukuran="26" :tebal="3" />
+            <x-ikon nama="centang" :ukuran="40" :tebal="2" />
         @else
-            <span class="baris-modul__nomor">{{ $modul['id'] }}</span>
+            {{ str_pad((string) $modul['id'], 2, '0', STR_PAD_LEFT) }}
         @endif
     </div>
-    <div class="baris-modul__isi">
-        <div class="baris-modul__judul">
-            <h3 class="baris-modul__nama">{{ $modul['judul'] }}</h3>
-            <span class="baris-modul__status-sr">{{ $teksStatus }}</span>
-        </div>
-        <p class="baris-modul__teks">{{ $modul['deskripsi'] }}</p>
+
+    <div class="ik-baris__isi">
+        <span class="ik-baris__status">{{ $teksStatus }}</span>
+        <h3 class="ik-baris__judul">{{ $modul['judul'] }}</h3>
+        <p class="ik-baris__teks">{{ $modul['deskripsi'] }}</p>
     </div>
 
-    @if ($statusLogin)
-        <x-tombol :variasi="$variasiTombol" ukuran="kecil"
-                  :href="route('modul.detail', $modul['id'])"
-                  :class="$status === 'terkunci' ? 'tombol--terkunci' : ''">
-            {{ $modul['tombol'] ?? 'Buka Modul' }}
-        </x-tombol>
-    @else
-        <x-tombol variasi="garis" ukuran="kecil" :class="$status === 'terkunci' ? 'tombol--terkunci' : ''" data-buka-modal-login>
-            Buka Modul
-        </x-tombol>
-    @endif
+    <div class="ik-baris__aksi">
+        @if ($statusLogin)
+            <x-tombol :variasi="$variasiTombol" ukuran="kecil"
+                      :href="route('modul.detail', $modul['id'])"
+                      :class="$status === 'terkunci' ? 'tombol--terkunci' : ''">
+                {{ $modul['tombol'] ?? 'Buka Modul' }}
+            </x-tombol>
+        @else
+            <x-tombol variasi="garis" ukuran="kecil" :class="$status === 'terkunci' ? 'tombol--terkunci' : ''" data-buka-modal-login>
+                Buka Modul
+            </x-tombol>
+        @endif
+    </div>
 </article>

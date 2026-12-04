@@ -2,18 +2,24 @@
 
 @section('judul', 'Modul Pembelajaran')
 
+@push('css')
+    @foreach (['ik-bagian', 'ik-modul'] as $css)
+        <link rel="stylesheet" href="{{ asset("css/{$css}.css") }}?v={{ filemtime(public_path("css/{$css}.css")) }}">
+    @endforeach
+@endpush
+
 @section('isi')
-    {{-- ===== Hero ===== --}}
-    <x-hero ukuran="sedang" :gambar="asset('images/umum/hero-modul.png')">
+    {{-- ===== Hero (foto: public/images/umum/hero-modul.jpg) ===== --}}
+    <x-hero ukuran="sedang" foto="hero-modul.jpg" label="Belajar Terstruktur">
         <x-slot:judul>Modul Pembelajaran BISINDO</x-slot:judul>
         Pelajari tata cara bahasa isyarat melalui modul yang interaktif, visual, dan dilengkapi kuis penguji pemahaman untuk memastikan progres belajar yang optimal.
     </x-hero>
 
     {{-- ===== Progres + daftar modul ===== --}}
-    <section class="seksi--alt modul-seksi">
+    <section class="seksi">
         <div class="wadah">
-            <div class="kartu progres">
-                <div class="progres__info">
+            <div class="ik-progres">
+                <div class="ik-progres__info">
                     <span class="label-kecil">Progress Belajarmu</span>
                     <h2>Teruskan Usahamu!</h2>
                     @if ($statusLogin)
@@ -26,8 +32,8 @@
                         <p>Login untuk mengakses modul, dan memulai progress anda!</p>
                     @endif
                 </div>
-                <div class="progres__bar">
-                    <div class="progres__baris">
+                <div>
+                    <div class="ik-progres__baris">
                         <span>Modul Selesai</span>
                         <strong>{{ $progresBelajar['persen'] }}%</strong>
                     </div>
@@ -37,7 +43,7 @@
                 </div>
             </div>
 
-            <div class="modul-daftar">
+            <div class="ik-modul-daftar">
                 <h2 class="judul-seksi">Daftar Modul Belajar</h2>
                 @foreach ($daftarModul as $modul)
                     <x-baris-modul :modul="$modul" />

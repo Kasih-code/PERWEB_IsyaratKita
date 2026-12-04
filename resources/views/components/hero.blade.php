@@ -1,28 +1,27 @@
 {{--
-    Hero Section (dipakai Beranda, Modul Pembelajaran, dan Donasi).
-    ukuran : besar | sedang | donasi
-    Slot   : judul (wajib), slot utama = paragraf, aksi (opsional)
-    Contoh :
-        <x-hero ukuran="besar" label="Teks kecil">
-            <x-slot:judul>Judul besar</x-slot:judul>
-            Paragraf pembuka.
-            <x-slot:aksi><x-tombol>Mulai</x-tombol></x-slot:aksi>
-        </x-hero>
+    Hero berfoto (Beranda, Modul, Kamus, Donasi).
+    ukuran : besar (layar penuh, dipakai Beranda: baris judul | teks | tautan)
+             sedang (banner)
+    foto   : nama file di public/images/umum (lihat x-foto)
+    Slot   : judul (wajib), slot utama = paragraf, aksi (opsional: tautan / form)
 --}}
-@props(['ukuran' => 'besar', 'label' => null, 'gambar' => null, 'judul', 'aksi' => null])
+@props(['ukuran' => 'besar', 'label' => null, 'foto' => null, 'judul', 'aksi' => null])
 
-<section {{ $attributes->class(['hero', "hero--{$ukuran}"]) }}>
-    <div class="wadah hero__isi">
-        <div class="hero__konten">
-            @if ($label)
-                <span class="label-kecil hero__label">{{ $label }}</span>
-            @endif
-            <h1 class="hero__judul">{{ $judul }}</h1>
-            <p class="hero__teks">{{ $slot }}</p>
+<section {{ $attributes->class(['ik-hero', "ik-hero--{$ukuran}"]) }}>
+    <x-foto :berkas="$foto" class="ik-hero__foto" segera />
+    <div class="ik-hero__tirai" aria-hidden="true"></div>
+
+    <div class="wadah ik-hero__isi">
+        @if ($label)
+            <span class="label-kecil ik-hero__label">{{ $label }}</span>
+        @endif
+
+        <div class="ik-hero__baris">
+            <h1 class="ik-hero__judul">{{ $judul }}</h1>
+            <p class="ik-hero__teks">{{ $slot }}</p>
             @if ($aksi && ! $aksi->isEmpty())
-                <div class="hero__aksi">{{ $aksi }}</div>
+                <div class="ik-hero__aksi">{{ $aksi }}</div>
             @endif
         </div>
-        <x-placeholder-gambar class="hero__gambar" :src="$gambar" />
     </div>
 </section>

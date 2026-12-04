@@ -2,8 +2,14 @@
 
 @section('judul', $kataBesar.' - Kamus BISINDO')
 
+@push('css')
+    @foreach (['ik-bagian', 'ik-kamus'] as $css)
+        <link rel="stylesheet" href="{{ asset("css/{$css}.css") }}?v={{ filemtime(public_path("css/{$css}.css")) }}">
+    @endforeach
+@endpush
+
 @section('isi')
-    <section class="seksi--alt kata-isi">
+    <section class="ik-kata-isi">
         <div class="wadah">
             {{-- Jejak halaman + tombol kembali --}}
             <nav class="jejak" aria-label="Jejak halaman">
@@ -18,14 +24,9 @@
                 <x-ikon nama="chevron-kiri" :ukuran="16" /> Kembali ke Kamus
             </a>
 
-            {{-- Kartu utama: satu huruf = satu gambar gestur --}}
             <article class="kata-kartu">
-                <div class="kata-kartu__kepala">
-                    <div>
-                        <h1 class="kata-kartu__judul">{{ $kataBesar }}</h1>
-                        <p class="kata-kartu__teks">Isyarat BISINDO untuk kosakata "{{ $kataBesar }}": gerakan per kata dan ejaan per huruf.</p>
-                    </div>
-                </div>
+                <h1 class="kata-kartu__judul">{{ $kataBesar }}</h1>
+                <p class="kata-kartu__teks">Isyarat BISINDO untuk kosakata "{{ $kataBesar }}": gerakan per kata dan ejaan per huruf.</p>
 
                 <h2 class="kata-kartu__subjudul">Gerakan Per Kata</h2>
                 @if ($gambarKata)
@@ -37,7 +38,6 @@
                 @endif
 
                 <h2 class="kata-kartu__subjudul">Ejaan Per Huruf</h2>
-
                 <div class="kata-kartu__huruf">
                     @foreach ($daftarHurufKata as $indeks => $huruf)
                         <x-kartu-huruf :huruf="$huruf" :urutan="$indeks + 1" />
@@ -46,7 +46,7 @@
             </article>
 
             <aside class="tips">
-                <span class="tips__ikon"><x-ikon nama="info" :ukuran="18" /></span>
+                <span class="tips__ikon"><x-ikon nama="info" :ukuran="20" /></span>
                 <div>
                     <h2>Tips Mengeja Kata</h2>
                     <p>Eja setiap huruf dengan tempo yang konsisten dan pastikan telapak tangan menghadap ke depan lawan bicara Anda agar mudah dibaca.</p>

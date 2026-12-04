@@ -8,13 +8,16 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\Rule;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Midtrans\Transaction;
 
 class DonasiController extends Controller
 {
+    /** Batas nominal donasi (rupiah) untuk pilihan "Lainnya". */
+    private const NOMINAL_MIN = 10000;
+    private const NOMINAL_MAX = 10000000;
+
     public function index()
     {
         $user = Auth::user();
@@ -22,6 +25,8 @@ class DonasiController extends Controller
         return view('donasi.index', [
             'pilihanNominal' => DataDummy::pilihanNominalDonasi(),
             'nominalTerpilih' => 100000,
+            'nominalMin' => self::NOMINAL_MIN,
+            'nominalMax' => self::NOMINAL_MAX,
             'statusLogin' => (bool) $user,
             'penggunaLogin' => $user,
             'tampilkanModalLogin' => ! $user,
@@ -50,11 +55,18 @@ class DonasiController extends Controller
             'nama' => ['required', 'string', 'min:2', 'max:100'],
             'email' => ['required', 'email', 'max:255'],
             'whatsapp' => ['required', 'regex:/^(\+62|62|0)8[0-9]{7,12}$/'],
+            // Nominal: pilihan bawaan ATAU nominal bebas ("Lainnya") dalam rentang yang diizinkan.
             'nominal' => [
                 'required',
                 'integer',
-                Rule::in(DataDummy::pilihanNominalDonasi()),
+                'min:' . self::NOMINAL_MIN,
+                'max:' . self::NOMINAL_MAX,
             ],
+        ], [
+            'nominal.required' => 'Pilih atau isi nominal donasi terlebih dahulu.',
+            'nominal.integer' => 'Nominal donasi harus berupa angka.',
+            'nominal.min' => 'Nominal donasi minimal Rp ' . number_format(self::NOMINAL_MIN, 0, ',', '.') . '.',
+            'nominal.max' => 'Nominal donasi maksimal Rp ' . number_format(self::NOMINAL_MAX, 0, ',', '.') . '.',
         ]);
 
         $donasi = Donasi::create([

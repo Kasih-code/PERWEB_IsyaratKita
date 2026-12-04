@@ -1,0 +1,95 @@
+/* ==========================================================================
+   ik-bagian.css - foto, hero, judul seksi, baris modul, progres, tautan kembali
+   ========================================================================== */
+
+/* ---------- Foto ---------- */
+.ik-foto { position: relative; margin: 0; overflow: hidden; background: var(--ik-teal-lembut); border-radius: var(--ik-radius); }
+.ik-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ik-foto__kosong { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; border: 2px dashed rgba(22, 124, 135, .45); border-radius: inherit; text-align: center; }
+.ik-foto__kosong span { font: 600 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ik-teal); word-break: break-all; }
+
+/* ---------- Hero (foto penuh, baris judul | teks | tautan, gradasi ke putih) ---------- */
+.ik-hero {
+    --ik-fade: clamp(170px, 24vh, 260px);
+    position: relative; display: flex; align-items: flex-end;
+    overflow: hidden; isolation: isolate;
+    background: var(--ik-teks); color: #fff;
+}
+/* Lebih tinggi dari layar; baris teks tetap di layar pertama karena area gradasi ada di bawahnya. */
+.ik-hero--besar { min-height: 720px; min-height: min(max(720px, calc(100svh + 80px)), 1100px); }
+.ik-hero--sedang { --ik-fade: 84px; min-height: clamp(380px, 52vh, 540px); }
+
+.ik-hero .ik-hero__foto { position: absolute; inset: 0; z-index: -3; border-radius: 0; }
+.ik-hero .ik-foto__kosong { background: var(--ik-teks); border: 0; place-items: start end; padding: calc(var(--ik-nav) + 16px) 24px 0; }
+.ik-hero .ik-foto__kosong span { color: rgba(255, 255, 255, .5); }
+.ik-hero__tirai { position: absolute; inset: 0; z-index: -2; background: rgba(24, 52, 59, .68); }
+
+/* Gradasi halus dari hero ke section berikutnya */
+.ik-hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1;
+    height: var(--ik-fade); pointer-events: none;
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .3) 40%,
+        rgba(255, 255, 255, .75) 78%, #fff 100%);
+}
+
+.ik-hero__isi { width: 100%; padding-top: calc(var(--ik-nav) + 48px); padding-bottom: calc(var(--ik-fade) + 8px); }
+.ik-hero--sedang .ik-hero__isi { padding-top: 64px; }
+.ik-hero__label { display: flex; margin-bottom: 20px; }
+.ik-hero .label-kecil { color: var(--ik-teal-lembut); }
+.ik-hero .label-kecil::before { background: var(--ik-teal-lembut); }
+
+.ik-hero__baris {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .75fr);
+    gap: clamp(20px, 4vw, 64px); align-items: end;
+    padding-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid rgba(255, 255, 255, .6);
+}
+.ik-hero .ik-hero__judul { font-size: var(--ik-t-hero); line-height: 1.1; color: #fff; }
+.ik-hero__teks { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7; color: rgba(255, 255, 255, .94); }
+.ik-hero__aksi { display: grid; gap: 12px; justify-items: start; }
+
+.ik-hero--sedang .ik-hero__baris { display: block; max-width: 800px; padding-top: 0; border-top: 0; }
+.ik-hero--sedang .ik-hero__teks { margin-top: 16px; max-width: 58ch; }
+.ik-hero--sedang .ik-hero__aksi { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+
+@media (max-width: 900px) {
+    .ik-hero__baris { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ---------- Judul seksi ---------- */
+.ik-judul-seksi .judul-seksi { margin-top: 14px; max-width: 20ch; }
+.ik-judul-seksi .ik-lead { margin-top: 16px; }
+
+/* ---------- Tautan kembali ---------- */
+.kembali { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--ik-teal); }
+.kembali:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Progres ---------- */
+.progres__lintasan { height: 8px; border-radius: 99px; background: var(--ik-garis); overflow: hidden; }
+.progres__isi { height: 100%; border-radius: inherit; background: var(--ik-teal); transition: width .6s var(--ik-ease); }
+
+/* ---------- Baris modul (editorial, bukan kartu) ---------- */
+.ik-baris {
+    display: grid; grid-template-columns: clamp(60px, 8vw, 96px) minmax(0, 1fr) auto; align-items: center;
+    gap: clamp(16px, 3vw, 36px); padding-block: clamp(20px, 2.6vw, 30px);
+    border-top: 1px solid var(--ik-garis); color: inherit;
+    transition: padding-left .35s var(--ik-ease);
+}
+.ik-baris:last-child { border-bottom: 1px solid var(--ik-garis); }
+.ik-baris__nomor { display: flex; align-items: center; font: 700 var(--ik-t-angka-m)/1 var(--ik-font-judul); color: var(--ik-teal); }
+.ik-baris__status { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ik-teks-redup); }
+.ik-baris__judul { display: block; font: 700 var(--ik-t-judul-s)/1.25 var(--ik-font-judul); color: var(--ik-teks); }
+.ik-baris__teks { display: block; margin-top: 8px; max-width: 62ch; font-size: 16px; line-height: 1.65; color: var(--ik-teks-redup); }
+.ik-baris__foto { width: clamp(110px, 13vw, 170px); }
+a.ik-baris--tautan:hover { padding-left: 14px; }
+a.ik-baris--tautan:hover .ik-baris__judul { color: var(--ik-teal); }
+.ik-baris--terkunci .ik-baris__nomor { color: rgba(24, 52, 59, .3); }
+.ik-baris--selesai .ik-baris__nomor { color: var(--ik-hijau); }
+.ik-baris--berjalan .ik-baris__status { color: var(--ik-teal); }
+.ik-baris--berjalan .ik-baris__status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--ik-teal); }
+
+@media (max-width: 720px) {
+    .ik-baris { grid-template-columns: 52px minmax(0, 1fr); }
+    .ik-baris__aksi, .ik-baris__foto { grid-column: 2; }
+    .ik-baris__foto { display: none; }
+}

@@ -1,4 +1,4 @@
-{{-- Kartu kata pada Kamus. Dapat dibuka langsung di halaman untuk melihat gerakan per kata dan ejaan isyarat per huruf.
+{{-- Baris kata pada Kamus. Dapat dibuka langsung di halaman untuk melihat gerakan per kata dan ejaan isyarat per huruf.
      $kata = ['kata','slug','huruf'] --}}
 @props(['kata', 'terbuka' => false])
 
@@ -12,22 +12,24 @@
 <details class="kartu-kata" @if ($terbuka) open @endif>
     <summary class="kartu-kata__ringkas">
         <span class="kartu-kata__kata">{{ $teksKata }}</span>
-        <span class="kartu-kata__aksi">Lihat Isyarat</span>
+        <span class="kartu-kata__aksi">Lihat Isyarat <x-ikon nama="chevron-bawah" :ukuran="18" /></span>
     </summary>
 
-    <h4 class="kata-kartu__subjudul">Gerakan Per Kata</h4>
-    @if ($gambarKata)
-        <figure class="kata-kartu__gambar-kata">
-            <img src="{{ $gambarKata }}" alt="Isyarat BISINDO untuk kata {{ $teksKata }}" loading="lazy">
-        </figure>
-    @else
-        <p class="kata-kartu__kosong">Asset belum ditambahkan</p>
-    @endif
+    <div class="kartu-kata__isi">
+        <h4 class="kata-kartu__subjudul">Gerakan Per Kata</h4>
+        @if ($gambarKata)
+            <figure class="kata-kartu__gambar-kata">
+                <img src="{{ $gambarKata }}" alt="Isyarat BISINDO untuk kata {{ $teksKata }}" loading="lazy">
+            </figure>
+        @else
+            <p class="kata-kartu__kosong">Asset belum ditambahkan</p>
+        @endif
 
-    <h4 class="kata-kartu__subjudul">Ejaan Per Huruf</h4>
-    <div class="kata-kartu__huruf">
-        @foreach ($hurufKata as $indeks => $huruf)
-            <x-kartu-huruf :huruf="$huruf" :urutan="$indeks + 1" />
-        @endforeach
+        <h4 class="kata-kartu__subjudul">Ejaan Per Huruf</h4>
+        <div class="kata-kartu__huruf">
+            @foreach ($hurufKata as $indeks => $huruf)
+                <x-kartu-huruf :huruf="$huruf" :urutan="$indeks + 1" />
+            @endforeach
+        </div>
     </div>
 </details>

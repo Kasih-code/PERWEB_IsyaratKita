@@ -2,9 +2,18 @@
 
 @section('judul', 'Quiz '.$modul->judul)
 
+@push('css')
+    <link rel="stylesheet" href="{{ asset('css/ik-quiz.css') }}?v={{ filemtime(public_path('css/ik-quiz.css')) }}">
+@endpush
+
+@push('scripts')
+    {{-- Penyempurnaan: 1 pertanyaan per layar, skor langsung, timer. Hapus blok ini untuk menonaktifkan. --}}
+    <script src="{{ asset('js/ik-quiz.js') }}?v={{ filemtime(public_path('js/ik-quiz.js')) }}" defer></script>
+@endpush
+
 @section('isi')
-    <section class="seksi--alt quiz-seksi">
-        <div class="quiz">
+    <section class="seksi seksi--alt">
+        <div class="ik-quiz">
             <header class="quiz__kepala">
                 <span class="label-kecil">Quiz {{ $modul->label }}</span>
                 <h1>{{ $modul->judul }}</h1>

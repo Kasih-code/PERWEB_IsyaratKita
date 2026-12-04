@@ -1,0 +1,70 @@
+/* ==========================================================================
+   ik-kamus.css - Kamus (daftar), Detail Kata, kartu-kata, kartu-huruf
+   ========================================================================== */
+
+/* ---------- Pencarian (di dalam hero) ---------- */
+.pencarian { position: relative; width: min(100%, 680px); }
+.pencarian__ikon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--ik-teks-redup); pointer-events: none; }
+.pencarian__input { width: 100%; min-height: 62px; padding: 0 24px 0 56px; border: 0; border-radius: 999px; background: #fff; font-size: 17px; color: var(--ik-teks); }
+.pencarian__input::placeholder { color: rgba(24, 52, 59, .5); }
+.pencarian__input:focus { outline: 3px solid var(--ik-teal-lembut); outline-offset: 2px; }
+
+/* ---------- Strip abjad (sticky) ---------- */
+.ik-abjad { position: sticky; top: var(--ik-nav); z-index: 20; background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ik-garis); }
+.ik-abjad__isi { display: flex; align-items: center; gap: 6px; padding-block: 12px; overflow-x: auto; scrollbar-width: thin; }
+.ik-abjad__judul { flex: none; margin-right: 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ik-teks-redup); }
+.abjad { display: flex; gap: 6px; }
+.abjad a { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 20px var(--ik-font-judul); color: var(--ik-teks); transition: background-color .2s; }
+.abjad a:hover { background: var(--ik-teal-lembut); }
+.abjad a.aktif { background: var(--ik-teal); color: #fff; }
+
+/* ---------- Hasil ---------- */
+.ik-kamus-hasil { padding-block: clamp(40px, 6vw, 72px) clamp(72px, 10vw, 120px); }
+.hasil__judul { font-size: clamp(28px, 3.6vw, 44px); }
+.hasil__sub { margin: 56px 0 8px; font: 700 26px var(--ik-font-judul); }
+.hasil__daftar { margin-top: 28px; border-bottom: 1px solid var(--ik-garis); }
+.hasil__kosong { margin-top: 28px; font-size: 19px; color: var(--ik-teks-redup); }
+
+/* kartu-kata: baris yang bisa dibuka */
+.kartu-kata { border-top: 1px solid var(--ik-garis); }
+.kartu-kata__ringkas { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; list-style: none; cursor: pointer; }
+.kartu-kata__ringkas::-webkit-details-marker { display: none; }
+.kartu-kata__kata { font: 700 clamp(24px, 3vw, 34px)/1.2 var(--ik-font-judul); color: var(--ik-teks); }
+.kartu-kata__aksi { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--ik-teal); }
+.kartu-kata__aksi svg { transition: transform .3s var(--ik-ease); }
+.kartu-kata[open] .kartu-kata__aksi svg { transform: rotate(180deg); }
+.kartu-kata__ringkas:hover .kartu-kata__kata { color: var(--ik-teal); }
+.kartu-kata__isi { padding-bottom: 36px; }
+
+/* ---------- Isyarat per kata dan per huruf ---------- */
+.kata-kartu { margin-top: 36px; padding-top: 32px; border-top: 2px solid var(--ik-teal); }
+.kata-kartu__judul { font-size: clamp(36px, 6vw, 76px); line-height: 1.05; }
+.kata-kartu__teks { margin-top: 12px; max-width: 56ch; font-size: 18px; line-height: 1.7; color: var(--ik-teks-redup); }
+.kata-kartu__subjudul { margin: 36px 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ik-teal); }
+.kata-kartu__gambar-kata { margin: 0; }
+.kata-kartu__gambar-kata img { display: block; max-width: min(100%, 520px); border-radius: 18px; background: #fff; }
+.kata-kartu__kosong { font-size: 16px; color: var(--ik-teks-redup); }
+.kata-kartu__huruf { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+
+.kartu-huruf { padding: 14px; border: 1px solid var(--ik-garis); border-radius: 18px; background: #fff; }
+.kartu-huruf__atas { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.kartu-huruf__huruf { font: 700 38px/1 var(--ik-font-judul); color: var(--ik-teal); }
+.kartu-huruf__urutan { font-size: 13px; color: var(--ik-teks-redup); }
+.kartu-huruf__gambar { aspect-ratio: 1; border-radius: 12px; background: var(--ik-teal-lembut); }
+.kartu-huruf__gambar img { object-fit: contain; }
+
+/* ---------- Detail kata ---------- */
+.jejak { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 28px; font-size: 15px; color: var(--ik-teks-redup); }
+.jejak a:hover { color: var(--ik-teal); text-decoration: underline; }
+.jejak__aktif { font-weight: 700; color: var(--ik-teks); }
+.ik-kata-isi { padding-block: clamp(40px, 6vw, 72px) clamp(72px, 10vw, 120px); }
+.ik-kata-isi .kembali { margin-bottom: 8px; }
+.tips { display: flex; gap: 16px; max-width: 640px; margin-top: 56px; padding: 6px 0 6px 24px; border-left: 4px solid var(--ik-teal); }
+.tips__ikon { flex: none; padding-top: 3px; color: var(--ik-teal); }
+.tips h2 { font: 700 24px var(--ik-font-judul); }
+.tips p { margin-top: 8px; font-size: 17px; line-height: 1.75; color: var(--ik-teks-redup); }
+
+@media (max-width: 560px) {
+    .ik-abjad__judul { display: none; }
+    .kata-kartu__huruf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

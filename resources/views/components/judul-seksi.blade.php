@@ -1,8 +1,8 @@
-{{-- Judul seksi bertingkat: label kecil + judul + deskripsi. Contoh: <x-judul-seksi label="Kurikulum Kami" judul="..." deskripsi="..." /> --}}
+{{-- Judul seksi: label kecil + judul serif + deskripsi. --}}
 @props(['label' => null, 'judul', 'deskripsi' => null])
 
-<div {{ $attributes }}>
+<div {{ $attributes->class('ik-judul-seksi') }}>
     @if ($label)<span class="label-kecil">{{ $label }}</span>@endif
     <h2 class="judul-seksi">{{ $judul }}</h2>
-    @if ($deskripsi)<p>{{ $deskripsi }}</p>@endif
+    @if ($deskripsi)<p class="ik-lead">{{ $deskripsi }}</p>@endif
 </div>

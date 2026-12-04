@@ -1,0 +1,40 @@
+/* ==========================================================================
+   ik-donasi.css - Halaman Donasi (cerita di kiri, formulir di kanan)
+   ========================================================================== */
+
+.ik-donasi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 110px); align-items: start; }
+.ik-donasi__foto { border-radius: var(--ik-radius-besar); }
+.ik-donasi__cerita .judul-seksi { margin-top: 44px; font-size: clamp(30px, 3.6vw, 46px); }
+.ik-donasi__daftar { margin-top: 28px; padding: 0; list-style: none; counter-reset: butir; }
+.ik-donasi__daftar li { counter-increment: butir; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 16px; padding-block: 20px; border-top: 1px solid var(--ik-garis); font-size: 18px; line-height: 1.65; color: var(--ik-teks); }
+.ik-donasi__daftar li:last-child { border-bottom: 1px solid var(--ik-garis); }
+.ik-donasi__daftar li::before { content: counter(butir, decimal-leading-zero); font: 700 34px/1 var(--ik-font-judul); color: var(--ik-teal); }
+
+.ik-donasi__form { position: sticky; top: calc(var(--ik-nav) + 24px); }
+.ik-donasi__kepala h2 { font-size: clamp(28px, 3vw, 40px); }
+.ik-donasi__kepala p { margin-top: 10px; font-size: 17px; color: var(--ik-teks-redup); line-height: 1.6; }
+.ik-donasi__kartu { display: grid; gap: 22px; margin-top: 28px; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--ik-garis); border-radius: var(--ik-radius-besar); background: #fff; box-shadow: var(--ik-bayangan); }
+
+.nominal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.nominal button { min-height: 54px; border: 1.5px solid var(--ik-garis); border-radius: 14px; background: #fff; font: 700 16px var(--ik-font-isi); color: var(--ik-teks); transition: border-color .2s, background-color .2s, color .2s; }
+.nominal button:hover { border-color: var(--ik-teal); }
+.nominal button.aktif { background: var(--ik-teal); border-color: var(--ik-teal); color: #fff; }
+.nominal button[data-nominal-lainnya] { grid-column: 1 / -1; }
+
+/* Kolom nominal "Lainnya" */
+.nominal-lainnya { display: grid; gap: 8px; margin-top: 14px; }
+.nominal-lainnya__input { position: relative; }
+.nominal-lainnya__input > span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--ik-teks-redup); pointer-events: none; }
+.nominal-lainnya__input .input { padding-left: 48px; font-size: 18px; font-weight: 700; }
+.nominal-lainnya__info { font-size: 14px; color: var(--ik-teks-redup); }
+.nominal-lainnya__info--galat { font-weight: 700; color: var(--ik-bahaya); }
+
+.donasi-catatan { font-size: 15px; line-height: 1.6; text-align: center; color: var(--ik-teks-redup); }
+.donasi-catatan:empty { display: none; }
+
+@media (max-width: 900px) {
+    .ik-donasi { grid-template-columns: 1fr; }
+    .ik-donasi__form { position: static; order: -1; }
+    .ik-donasi__foto { display: none; }
+    .ik-donasi__cerita .judul-seksi { margin-top: 0; }
+}

@@ -1,0 +1,229 @@
+/* ==========================================================================
+   IsyaratKita - ik-dasar.css (hanya dimuat layout User)
+   Token desain (palet 5 warna), tipografi Candara, tombol, formulir, utilitas,
+   dan SKALA UKURAN HURUF (paling bawah).
+   Dimuat SETELAH dasar.css. Admin tidak memuat file ini.
+   ========================================================================== */
+
+:root {
+    /* ----- Palet utama (Catatan Revisi no. 6) ----- */
+    --ik-teal: #167C87;            /* Teal utama: tombol, link, ikon, aksen */
+    --ik-teal-lembut: #E0F5F3;     /* Teal lembut: badge dan highlight */
+    --ik-putih: #FFFFFF;           /* Semua background halaman dan card */
+    --ik-teks: #18343B;            /* Teks utama: judul, paragraf, navigasi */
+    --ik-garis: #DBE8E7;           /* Border: garis pemisah dan garis tepi */
+    --ik-teks-redup: rgba(24, 52, 59, .74);
+
+    /* ----- Warna status (penanda fungsi, bukan dekorasi) ----- */
+    --ik-bahaya: #a93a2f;
+    --ik-bahaya-lembut: #fbe4e0;
+    --ik-hijau: #2b7a4b;
+    --ik-hijau-lembut: #dff0e4;
+
+    /* ----- Alias nama lama, dipetakan ke palet baru ----- */
+    --ik-tinta: var(--ik-teks);
+    --ik-kertas: var(--ik-putih);
+    --ik-teal-gelap: var(--ik-teal);
+    --ik-krem: var(--ik-teal-lembut);
+    --ik-krem-tua: var(--ik-garis);
+    --ik-madu: var(--ik-teal);
+    --ik-madu-lembut: var(--ik-teal-lembut);
+
+    --ik-nav: 76px;
+    --ik-radius: 14px;
+    --ik-radius-besar: 28px;
+    --ik-ease: cubic-bezier(.2, .7, .2, 1);
+    --ik-bayangan: 0 18px 50px rgba(24, 52, 59, .10);
+
+    /* Candara hanya tampil di perangkat yang memilikinya; lainnya memakai cadangan. */
+    --ik-font-isi: Candara, 'Trebuchet MS', 'Segoe UI', Calibri, system-ui, -apple-system, sans-serif;
+    --ik-font-judul: var(--ik-font-isi);
+
+    /* ----- SKALA UKURAN HURUF: ubah angka di sini untuk memperbesar/memperkecil ----- */
+    --ik-t-hero: clamp(28px, 3.4vw, 46px);        /* judul hero */
+    --ik-t-judul-xxl: clamp(32px, 4.6vw, 58px);   /* hasil quiz, kata kamus */
+    --ik-t-judul-xl: clamp(28px, 4vw, 48px);      /* ajakan, footer, judul modul */
+    --ik-t-judul-l: clamp(26px, 3vw, 40px);       /* judul seksi/halaman */
+    --ik-t-judul-m: clamp(22px, 2.4vw, 30px);     /* sub judul */
+    --ik-t-judul-s: clamp(20px, 2vw, 26px);       /* judul baris, soal quiz */
+    --ik-t-angka-l: clamp(44px, 6vw, 76px);       /* skor besar */
+    --ik-t-angka-m: clamp(32px, 4vw, 52px);       /* nomor/persen */
+    --ik-t-isi: 17px;                             /* paragraf */
+}
+
+/* ---------- Dasar ---------- */
+body.situs {
+    background: var(--ik-putih);
+    color: var(--ik-teks);
+    font-family: var(--ik-font-isi);
+    font-variant-numeric: lining-nums;
+}
+.situs input, .situs button, .situs textarea, .situs select { font-family: inherit; }
+.situs ::selection { background: var(--ik-teal-lembut); color: var(--ik-teks); }
+.situs [hidden] { display: none !important; }
+.situs :focus-visible { outline: 3px solid rgba(22, 124, 135, .5); outline-offset: 3px; border-radius: 4px; }
+
+.ik-lompat {
+    position: absolute; left: 16px; top: -60px; z-index: 200;
+    padding: 12px 18px; border-radius: 10px;
+    background: var(--ik-teks); color: #fff; font-weight: 700;
+    transition: top .2s;
+}
+.ik-lompat:focus { top: 12px; }
+
+/* ---------- Tipografi ---------- */
+.situs h1, .situs h2 {
+    font-family: var(--ik-font-judul);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    color: var(--ik-teks);
+}
+.situs h3, .situs h4 { font-weight: 700; line-height: 1.3; color: var(--ik-teks); }
+.situs h1 em, .situs h2 em, .teks-aksen { font-style: italic; color: var(--ik-teal); }
+
+.label-kecil {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ik-teal);
+}
+.label-kecil::before { content: ""; width: 28px; height: 2px; background: var(--ik-teal); }
+
+.judul-seksi { font-size: var(--ik-t-judul-l); }
+.ik-lead { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.7; color: var(--ik-teks-redup); max-width: 62ch; }
+
+/* ---------- Seksi (semua latar putih; pemisah berupa garis tipis) ---------- */
+.seksi { padding-block: clamp(64px, 9vw, 120px); }
+.seksi--alt { border-top: 1px solid var(--ik-garis); }
+.seksi--gelap { background: var(--ik-teks); color: #dcebea; }
+.seksi--gelap h1, .seksi--gelap h2, .seksi--gelap h3 { color: #fff; }
+.seksi--gelap .label-kecil { color: var(--ik-teal-lembut); }
+.seksi--gelap .label-kecil::before { background: var(--ik-teal-lembut); }
+.wadah--sempit { max-width: 900px; margin-inline: auto; padding-inline: var(--jarak-halaman, 24px); }
+
+/* ---------- Tombol ---------- */
+.tombol {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 26px;
+    border: 1.5px solid transparent; border-radius: 999px;
+    font-family: var(--ik-font-isi); font-size: 16px; font-weight: 700; line-height: 1.1;
+    text-align: center; white-space: nowrap; cursor: pointer;
+    transition: background-color .25s var(--ik-ease), color .25s var(--ik-ease),
+                border-color .25s var(--ik-ease), transform .25s var(--ik-ease);
+}
+.tombol:hover { transform: translateY(-2px); }
+.tombol:active { transform: translateY(0); }
+.tombol--primer { background: var(--ik-teal); color: #fff; }
+.tombol--primer:hover { background: var(--ik-teks); }
+.tombol--garis { background: transparent; border-color: var(--ik-teal); color: var(--ik-teal); }
+.tombol--garis:hover { background: var(--ik-teal); color: #fff; }
+.tombol--terang { background: #fff; color: var(--ik-teks); }
+.tombol--terang:hover { background: var(--ik-teal-lembut); }
+.tombol--garis-terang { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; }
+.tombol--garis-terang:hover { background: #fff; color: var(--ik-teks); }
+.tombol--teks { min-height: 0; padding: 0 0 4px; border-radius: 0; border-width: 0 0 2px; border-color: var(--ik-teal); background: transparent; color: var(--ik-teal); }
+.tombol--teks:hover { transform: none; border-color: var(--ik-teks); }
+.tombol--kecil { min-height: 42px; padding: 0 20px; font-size: 15px; }
+.tombol--penuh { width: 100%; }
+.tombol--bahaya { border-color: var(--ik-bahaya); color: var(--ik-bahaya); }
+.tombol--bahaya:hover { background: var(--ik-bahaya); color: #fff; }
+.tombol--terkunci { opacity: .6; }
+.tombol[disabled], .tombol[aria-busy="true"] { opacity: .65; cursor: wait; transform: none; }
+
+/* Tautan tanpa bingkai dengan panah (gaya hero) */
+.tombol--tautan, .tombol--tautan-terang {
+    min-height: 0; padding: 6px 0; gap: 14px; border: 0; border-radius: 0; background: transparent;
+    font-size: 16px; color: var(--ik-teks);
+}
+.tombol--tautan-terang { color: #fff; }
+.tombol--tautan::after, .tombol--tautan-terang::after {
+    content: ""; flex: none; width: 28px; height: 14px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 7h26M20 1l6 6-6 6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 7h26M20 1l6 6-6 6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform .3s var(--ik-ease);
+}
+.tombol--tautan:hover, .tombol--tautan-terang:hover { transform: none; }
+.tombol--tautan:hover::after, .tombol--tautan-terang:hover::after { transform: translateX(8px); }
+
+/* ---------- Formulir ---------- */
+.bidang { display: grid; gap: 8px; }
+.bidang__label { font-size: 14px; font-weight: 700; color: var(--ik-teks); }
+.bidang__baris { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.bidang__tautan { font-size: 14px; font-weight: 700; color: var(--ik-teal); text-decoration: underline; text-underline-offset: 3px; }
+.bidang__galat { font-size: 14px; font-weight: 700; color: var(--ik-bahaya); }
+
+.input {
+    width: 100%; min-height: 50px; padding: 0 16px;
+    border: 1.5px solid var(--ik-garis); border-radius: 12px;
+    background: #fff; font-size: 16px; color: var(--ik-teks);
+    transition: border-color .2s, box-shadow .2s;
+}
+.input::placeholder { color: rgba(24, 52, 59, .45); }
+.input:focus { outline: none; border-color: var(--ik-teal); box-shadow: 0 0 0 4px rgba(22, 124, 135, .15); }
+.input--galat { border-color: var(--ik-bahaya); }
+.input--baca-saja { background: var(--ik-teal-lembut); color: var(--ik-teks-redup); }
+
+.input-kata-sandi { position: relative; }
+.input-kata-sandi .input { padding-right: 52px; }
+.input-kata-sandi__mata {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border: 0; border-radius: 10px; background: transparent; color: var(--ik-teks-redup);
+}
+.input-kata-sandi__mata:hover { background: var(--ik-teal-lembut); }
+
+/* ---------- Gambar ---------- */
+.gambar-placeholder { position: relative; overflow: hidden; background: var(--ik-teal-lembut); border-radius: var(--ik-radius); }
+.gambar-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Animasi muncul (diatur ik-ui.js) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .ik-siap { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ik-ease), transform .9s var(--ik-ease); transition-delay: var(--ik-tunda, 0s); }
+    .ik-siap.ik-tampak { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+    .tombol { padding: 0 22px; }
+}
+
+/* ==========================================================================
+   SKALA UKURAN HURUF
+   Satu tempat untuk mengatur ukuran judul di Footer, Modal, Modul, Quiz, Kamus,
+   dan Donasi. Selector diawali ".situs" agar menimpa ukuran di file CSS halaman.
+   Untuk mengubah ukuran, edit angka --ik-t-* di bagian :root paling atas.
+   (Hero, Beranda, dan baris modul sudah memakai token yang sama di file masing-masing.)
+   ========================================================================== */
+.situs .kata-kartu__judul,
+.situs .ik-hasil h1 { font-size: var(--ik-t-judul-xxl); }
+
+.situs .ik-footer__judul,
+.situs .ik-materi-kepala h1 { font-size: var(--ik-t-judul-xl); }
+
+.situs .ik-progres h2,
+.situs .ik-donasi__cerita .judul-seksi,
+.situs .quiz__kepala h1 { font-size: var(--ik-t-judul-l); }
+
+.situs .materi-blok__heading,
+.situs .ik-donasi__kepala h2,
+.situs .hasil__judul { font-size: var(--ik-t-judul-m); }
+
+.situs .quiz-soal__teks,
+.situs .kartu-kata__kata,
+.situs .hasil__sub,
+.situs .tips h2 { font-size: var(--ik-t-judul-s); }
+
+.situs .hasil-skor__angka { font-size: var(--ik-t-angka-l); }
+.situs .ik-progres__baris strong { font-size: var(--ik-t-angka-m); }
+
+.situs .materi-isi__teks { font-size: 18px; }
+.situs .hasil-kartu__teks,
+.situs .kata-kartu__teks,
+.situs .ik-donasi__daftar li { font-size: var(--ik-t-isi); }
+.situs .ik-donasi__daftar li::before { font-size: 28px; }
+.situs .kartu-huruf__huruf { font-size: 32px; }
+
+.situs .logo__teks { font-size: 24px; }
+.situs .modal__judul { font-size: 28px; }
+.situs .modal__kutipan { font-size: 24px; }
+.situs .modal-profil__kepala h2 { font-size: 26px; }
+.situs .ik-nav__tautan-mobile { font-size: 24px; }

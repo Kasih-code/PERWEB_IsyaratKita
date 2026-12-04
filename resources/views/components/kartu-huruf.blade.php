@@ -1,6 +1,6 @@
 {{--
-    Satu huruf beserta gambar gestur BISINDO-nya (halaman Detail Kata).
-    Gambar dicari di public/images/gestur/{huruf}.png (lihat App\Support\AsetGestur).
+    Satu huruf beserta gambar gestur BISINDO-nya (Kamus dan Detail Kata).
+    Gambar dicari di public/images/gestur/{huruf}.* (lihat App\Support\AsetGestur).
 --}}
 @props(['huruf', 'urutan'])
 
