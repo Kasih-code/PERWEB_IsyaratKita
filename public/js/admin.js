@@ -433,6 +433,27 @@
         });
 
         wadahOpsi.addEventListener('click', function (e) {
+            // Ikon tempat sampah pada gambar: hapus gambarnya saja (pilihan dan teks tetap ada).
+            var hapusGambar = e.target.closest('[data-opsi-gambar-hapus]');
+            if (hapusGambar) {
+                var op = hapusGambar.closest('[data-opsi]');
+                var berkas = qs('[data-opsi-berkas]', op);
+                var img = qs('[data-opsi-gambar]', op);
+                var kosong = qs('[data-opsi-gambar-kosong]', op);
+                var penanda = qs('[data-opsi-hapus-gambar]', op);
+                var label = qs('[data-opsi-label-gambar]', op);
+                if (berkas) { berkas.value = ''; }
+                if (img) {
+                    if (img._url) { URL.revokeObjectURL(img._url); img._url = null; }
+                    img.removeAttribute('src');
+                    img.hidden = true;
+                }
+                if (kosong) { kosong.hidden = false; }
+                if (penanda) { penanda.value = '1'; }
+                if (label) { label.textContent = 'Pilih gambar'; }
+                hapusGambar.hidden = true;
+                return;
+            }
             var hapus = e.target.closest('[data-opsi-hapus]');
             if (hapus && semuaOpsi().length > 2) {
                 var o = hapus.closest('[data-opsi]');
@@ -448,7 +469,15 @@
             var inp = e.target.closest('[data-opsi-berkas]');
             if (inp) {
                 var o = inp.closest('[data-opsi]');
-                pratinjau(inp, qs('[data-opsi-gambar]', o), qs('[data-opsi-gambar-kosong]', o));
+                if (pratinjau(inp, qs('[data-opsi-gambar]', o), qs('[data-opsi-gambar-kosong]', o))) {
+                    // Gambar baru dipilih: batalkan penanda hapus dan tampilkan lagi ikon sampah.
+                    var flag = qs('[data-opsi-hapus-gambar]', o);
+                    var tombolHapus = qs('[data-opsi-gambar-hapus]', o);
+                    var teksLabel = qs('[data-opsi-label-gambar]', o);
+                    if (flag) { flag.value = '0'; }
+                    if (tombolHapus) { tombolHapus.hidden = false; }
+                    if (teksLabel) { teksLabel.textContent = 'Ganti gambar'; }
+                }
             }
         });
 
@@ -456,10 +485,32 @@
 
         // Gambar pertanyaan
         var inpSoal = qs('[data-soal-berkas]', formSoal);
+        var penandaSoal = qs('[data-soal-hapus-input]', formSoal);
         if (inpSoal) {
             inpSoal.addEventListener('change', function () {
                 var wadah = qs('[data-soal-gambar-wadah]', formSoal);
-                if (pratinjau(inpSoal, qs('[data-soal-gambar]', formSoal), null)) { wadah.hidden = false; }
+                if (pratinjau(inpSoal, qs('[data-soal-gambar]', formSoal), null)) {
+                    wadah.hidden = false;
+                    if (penandaSoal) { penandaSoal.value = '0'; }
+                }
+            });
+        }
+
+        // Ikon tempat sampah pada gambar pertanyaan: hapus gambar (unggahan maupun dari Kelola Asset).
+        var tombolHapusSoal = qs('[data-soal-gambar-hapus]', formSoal);
+        if (tombolHapusSoal) {
+            tombolHapusSoal.addEventListener('click', function () {
+                var wadah = qs('[data-soal-gambar-wadah]', formSoal);
+                var img = qs('[data-soal-gambar]', formSoal);
+                var pilihAset = qs('select[name="huruf_aset"]', formSoal);
+                if (inpSoal) { inpSoal.value = ''; }
+                if (img) {
+                    if (img._url) { URL.revokeObjectURL(img._url); img._url = null; }
+                    img.removeAttribute('src');
+                }
+                if (pilihAset) { pilihAset.value = ''; }
+                if (penandaSoal) { penandaSoal.value = '1'; }
+                wadah.hidden = true;
             });
         }
 

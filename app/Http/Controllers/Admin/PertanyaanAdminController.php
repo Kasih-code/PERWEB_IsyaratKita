@@ -118,7 +118,15 @@ class PertanyaanAdminController extends Controller
                 $id = isset($o['id']) ? (int) $o['id'] : null;
                 $ada = $id ? $pertanyaan->pilihan->firstWhere('id', $id) : null;
 
-                return ['id' => $ada?->id, 'teks' => $o['teks'] ?? '', 'gambar_url' => $ada?->gambar_url];
+                // Gambar yang sudah ditandai dihapus tetap tampil terhapus saat form dimuat ulang (setelah error validasi).
+                $hapusGambar = filter_var($o['hapus_gambar'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+                return [
+                    'id'           => $ada?->id,
+                    'teks'         => $o['teks'] ?? '',
+                    'gambar_url'   => $hapusGambar ? null : $ada?->gambar_url,
+                    'hapus_gambar' => $hapusGambar,
+                ];
             })->values()->all();
             $benar = (int) old('benar', 0);
         } elseif ($pertanyaan->exists) {
@@ -156,7 +164,8 @@ class PertanyaanAdminController extends Controller
             'pilihan.*.id'    => ['nullable', 'integer'],
             'pilihan.*.teks'  => ['nullable', 'string', 'max:255'],
             'pilihan.*.gambar' => ['nullable', ...Unggahan::aturanGambar(5120)],
-        ], [
+            'pilihan.*.hapus_gambar' => ['nullable', 'boolean'],
+            ], [
             'pilihan.min'    => 'Minimal harus ada 2 pilihan jawaban.',
             'pilihan.max'    => 'Maksimal '.self::MAKS_PILIHAN.' pilihan jawaban.',
             'pilihan.required' => 'Minimal harus ada 2 pilihan jawaban.',
@@ -177,13 +186,15 @@ class PertanyaanAdminController extends Controller
             $huruf = chr(65 + $i);
             $id = isset($o['id']) ? (int) $o['id'] : null;
             $punyaTeks = trim((string) ($o['teks'] ?? '')) !== '';
+            $hapusGambar = filter_var($o['hapus_gambar'] ?? false, FILTER_VALIDATE_BOOLEAN);
             $punyaGambar = $request->hasFile("pilihan.$i.gambar")
-                || ($id && $pertanyaan?->pilihan->firstWhere('id', $id)?->gambar);
+                || ($id && ! $hapusGambar && $pertanyaan?->pilihan->firstWhere('id', $id)?->gambar);
 
             if (in_array($data['tipe_jawaban'], ['teks', 'teks_gambar'], true) && ! $punyaTeks) {
                 $galat["pilihan.$i.teks"] = "Teks pilihan {$huruf} wajib diisi.";
             }
-            if (in_array($data['tipe_jawaban'], ['gambar', 'teks_gambar'], true) && ! $punyaGambar) {
+            // Tipe "gambar" wajib bergambar; pada "teks_gambar" gambar bersifat opsional (teks tetap wajib).
+            if ($data['tipe_jawaban'] === 'gambar' && ! $punyaGambar) {
                 $galat["pilihan.$i.gambar"] = "Pilihan {$huruf} membutuhkan gambar.";
             }
         }
@@ -232,13 +243,15 @@ class PertanyaanAdminController extends Controller
         foreach (array_values($request->input('pilihan', [])) as $i => $o) {
             $ada = isset($o['id']) ? $milik->get((int) $o['id']) : null;
             $gambar = $ada?->gambar;
+            $hapusGambar = filter_var($o['hapus_gambar'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
             if ($pakaiGambar && ($file = $request->file("pilihan.$i.gambar"))) {
                 if ($gambar) {
                     $berkasHapus[] = $gambar;
                 }
                 $gambar = Unggahan::simpan($file, 'quiz');
-            } elseif (! $pakaiGambar && $gambar) {
+            } elseif ($gambar && (! $pakaiGambar || $hapusGambar)) {
+                // Hapus gambarnya saja; pilihan beserta teksnya tetap ada.
                 $berkasHapus[] = $gambar;
                 $gambar = null;
             }

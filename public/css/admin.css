@@ -494,3 +494,10 @@ body.adm-badan.modal-terbuka { overflow: hidden; }
 @media print {
     .adm-sisi, .adm-header, .adm-toast-wadah { display: none !important; }
 }
+
+/* Ikon tempat sampah di pojok gambar (gambar pertanyaan & gambar pilihan jawaban) */
+.adm-gambar-wadah { position: relative; }
+.adm-gambar-hapus { position: absolute; top: 8px; right: 8px; z-index: 2; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; background: #fff; color: var(--adm-bahaya); border: 1px solid var(--adm-garis, #dbe8e7); border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); cursor: pointer; }
+.adm-gambar-hapus:hover { background: var(--adm-bahaya-lembut); }
+.adm-gambar-hapus:focus-visible { outline: 2px solid var(--adm-bahaya); outline-offset: 2px; }
+.adm-gambar-hapus[hidden] { display: none; }

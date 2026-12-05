@@ -11,6 +11,7 @@
         $aksi = $ada ? route('admin.kuis.soal.update', [$modul, $pertanyaan]) : route('admin.kuis.soal.store', $modul);
         $urlGambar = $pertanyaan->gambar_url;
         $dipilihAset = old('huruf_aset', $pertanyaan->huruf_aset);
+        $hapusGambarSoal = (bool) old('hapus_gambar');
     @endphp
 
     <div class="adm-judul-halaman">
@@ -49,12 +50,11 @@
 
                     <div class="adm-bidang">
                         <span class="adm-label">Gambar pertanyaan <small>(opsional)</small></span>
-                        <div data-soal-gambar-wadah @if (! $urlGambar) hidden @endif>
-                            <img class="adm-pratinjau__gambar" style="max-width:320px" src="{{ $urlGambar }}" alt="Gambar pertanyaan" data-soal-gambar>
-                            @if ($ada && $pertanyaan->gambar)
-                                <label class="adm-ingat" style="margin-top:8px"><input type="checkbox" name="hapus_gambar" value="1" @checked(old('hapus_gambar'))> Hapus gambar unggahan</label>
-                            @endif
+                        <div class="adm-gambar-wadah" style="max-width:320px;margin-bottom:8px" data-soal-gambar-wadah @if (! $urlGambar || $hapusGambarSoal) hidden @endif>
+                            <img class="adm-pratinjau__gambar" src="{{ $urlGambar }}" alt="Gambar pertanyaan" data-soal-gambar>
+                            <button type="button" class="adm-gambar-hapus" data-soal-gambar-hapus title="Hapus gambar" aria-label="Hapus gambar pertanyaan"><x-admin.ikon nama="sampah" :ukuran="16" /></button>
                         </div>
+                        <input type="hidden" name="hapus_gambar" value="{{ $hapusGambarSoal ? 1 : 0 }}" data-soal-hapus-input>
                         <label class="adm-dropzone adm-dropzone--tipis" data-dropzone>
                             <input type="file" name="gambar" accept="image/jpeg,image/png,image/webp" data-soal-berkas>
                             <x-admin.ikon nama="gambar-tambah" :ukuran="20" /> <strong>Unggah gambar pendukung</strong>
