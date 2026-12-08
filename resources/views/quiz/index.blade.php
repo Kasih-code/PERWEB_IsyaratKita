@@ -75,4 +75,15 @@
             </form>
         </div>
     </section>
+
+    <div class="modal-latar" id="modal-keluar-quiz" aria-hidden="true" data-bisa-tutup-latar>
+        <div class="modal modal--konfirmasi" role="dialog" aria-modal="true" aria-labelledby="judul-keluar-quiz">
+            <h2 id="judul-keluar-quiz">Keluar dari quiz?</h2>
+            <p>Jawaban yang sudah kamu pilih akan hilang, dan kamu harus mengulang quiz dari soal pertama.</p>
+            <div class="modal-konfirmasi__aksi">
+                <x-tombol variasi="garis" data-tutup-modal data-fokus-awal>Tetap di Quiz</x-tombol>
+                <x-tombol :href="route('modul.detail', $modul->id)">Ya, Keluar</x-tombol>
+            </div>
+        </div>
+    </div>
 @endsection

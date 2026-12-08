@@ -26,6 +26,7 @@
     var inputHabis = form.querySelector('[data-quiz-waktu-habis]');
     var tombolLanjut = form.querySelector('[data-quiz-lanjut]');
     var tombolKirim = form.querySelector('[data-quiz-kirim]');
+    var tombolKembali = form.querySelector('[data-quiz-kembali]');
 
     var posisi = 0;
     var sudahKirim = false;
@@ -66,6 +67,9 @@
         if (elLintasan) { elLintasan.setAttribute('aria-valuenow', posisi + 1); }
         if (tombolLanjut) { tombolLanjut.hidden = terakhir; }
         if (tombolKirim) { tombolKirim.hidden = !terakhir; }
+        if (tombolKembali) {
+            tombolKembali.textContent = posisi === 0 ? 'Kembali ke Modul' : 'Kembali';
+        }
         tampilkanGalat('');
         sinkronTombol();
     }
@@ -88,6 +92,28 @@
                 posisi++;
                 tampilkan();
                 window.scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + window.scrollY - 120) });
+            }
+        });
+    }
+
+    if (tombolKembali) {
+        tombolKembali.addEventListener('click', function (e) {
+            if (posisi > 0) {
+                e.preventDefault();
+                posisi--;
+                tampilkan();
+                window.scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + window.scrollY - 120) });
+            } else {
+                var adaJawaban = form.querySelector('input[type="radio"]:checked');
+                var popupKeluar = document.getElementById('modal-keluar-quiz');
+                if (adaJawaban && popupKeluar) {
+                    e.preventDefault();
+                    popupKeluar.classList.add('terbuka');
+                    popupKeluar.setAttribute('aria-hidden', 'false');
+                    document.body.classList.add('modal-terbuka');
+                    var fokusAwal = popupKeluar.querySelector('[data-fokus-awal]');
+                    if (fokusAwal) { fokusAwal.focus(); }
+                }
             }
         });
     }

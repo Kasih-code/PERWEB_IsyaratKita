@@ -42,6 +42,12 @@
 .quiz__aksi { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; }
 .quiz__aksi .tombol[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 
+/* ---------- Popup konfirmasi keluar quiz ---------- */
+.modal--konfirmasi { display: block; max-width: 440px; padding: 36px 32px 28px; text-align: center; }
+.modal--konfirmasi h2 { font-size: 28px; }
+.modal--konfirmasi p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--ik-teks-redup); }
+.modal-konfirmasi__aksi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+
 /* ---------- Hasil ---------- */
 .ik-hasil { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 7vw, 110px); align-items: center; }
 .hasil-kartu__lencana { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--ik-teal-lembut); color: var(--ik-teal); }
