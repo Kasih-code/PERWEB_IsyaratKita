@@ -56,6 +56,7 @@
                 <option value="">Semua status</option>
                 <option value="berhasil" @selected($filter['status'] === 'berhasil')>Berhasil</option>
                 <option value="menunggu" @selected($filter['status'] === 'menunggu')>Menunggu</option>
+                <option value="gagal" @selected($filter['status'] === 'gagal')>Gagal</option>
             </select>
         </div>
         <div class="adm-bidang">
@@ -81,7 +82,7 @@
                             <td><strong>{{ $d->nominal_rupiah }}</strong></td>
                             <td>{{ $d->metode }}
                                 @if ($d->simulasi)<span class="adm-lencana adm-lencana--kuning" style="margin-left:4px">Simulasi</span>@endif
-                                @unless ($d->sudahBerhasil())<span class="adm-lencana adm-lencana--abu" style="margin-left:4px">Menunggu</span>@endunless
+                                @if ($d->status === 'gagal')<span class="adm-lencana adm-lencana--merah" style="margin-left:4px">Gagal</span>@elseif (! $d->sudahBerhasil())<span class="adm-lencana adm-lencana--abu" style="margin-left:4px">Menunggu</span>@endif
                             </td>
                             <td>{{ $d->tanggal->translatedFormat('d M Y') }}</td>
                             <td class="adm-kolom-aksi">

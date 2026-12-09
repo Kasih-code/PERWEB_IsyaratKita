@@ -19,6 +19,8 @@
     --adm-hijau-lembut: #e1f3e6;
     --adm-kuning: #8a6100;
     --adm-kuning-lembut: #fff1cc;
+    --adm-merah: #a93a2f;
+    --adm-merah-lembut: #fbe4e0;
     --adm-radius: 16px;
 }
 
@@ -41,6 +43,7 @@ body.adm-badan.modal-terbuka { overflow: hidden; }
 }
 .adm-logo { display: flex; align-items: center; gap: 12px; padding: 0 10px 24px; }
 .adm-logo__ikon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--warna-primer); color: #fff; flex: none; }
+.adm-logo__gambar { width: 40px; height: auto; flex: none; }
 .adm-logo__teks { display: flex; flex-direction: column; line-height: 1.15; }
 .adm-logo__teks strong { font-size: 18px; font-weight: 700; color: var(--warna-teks); letter-spacing: -0.01em; }
 .adm-logo__teks span { font-size: 11px; font-weight: 700; color: var(--warna-primer); letter-spacing: 0.04em; }
@@ -245,6 +248,7 @@ body.adm-badan.modal-terbuka { overflow: hidden; }
 .adm-lencana--hijau { background: var(--adm-hijau-lembut); color: var(--adm-hijau); }
 .adm-lencana--abu { background: #eef1f3; color: var(--warna-terkunci-teks); }
 .adm-lencana--kuning { background: var(--adm-kuning-lembut); color: var(--adm-kuning); }
+.adm-lencana--merah { background: #fde8e8; color: #b42318; }
 
 .adm-tabel-kaki { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 20px; border-top: 1px solid var(--adm-garis-tabel); }
 .adm-tabel-kaki__info { font-size: 12px; color: var(--warna-teks-halus); }

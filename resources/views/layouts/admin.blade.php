@@ -26,7 +26,7 @@
     {{-- ===== Sidebar ===== --}}
     <aside class="adm-sisi" id="adm-sisi" aria-label="Menu Admin">
         <a href="{{ route('admin.dashboard') }}" class="adm-logo" aria-label="IsyaratKita Admin - Dashboard">
-            <span class="adm-logo__ikon"><x-admin.ikon nama="tangan" :ukuran="22" /></span>
+            <img src="{{ asset('images/umum/logo isyarat kita.png') }}" alt="" class="adm-logo__gambar" width="44" height="44">
             <span class="adm-logo__teks"><strong>IsyaratKita</strong><span>ADMIN</span></span>
         </a>
 

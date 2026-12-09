@@ -14,7 +14,7 @@
 <main class="adm-masuk">
     <div class="adm-kartu adm-masuk__kartu">
         <div class="adm-logo">
-            <span class="adm-logo__ikon"><x-admin.ikon nama="tangan" :ukuran="22" /></span>
+            <img src="{{ asset('images/umum/logo isyarat kita.png') }}" alt="" class="adm-logo__gambar" width="44" height="44">
             <span class="adm-logo__teks"><strong>IsyaratKita</strong><span>ADMIN</span></span>
         </div>
         <h1>Masuk ke Admin CMS</h1>

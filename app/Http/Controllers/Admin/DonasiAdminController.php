@@ -101,7 +101,7 @@ class DonasiAdminController extends Controller
             'cari'    => trim((string) $request->query('cari', '')),
             'dari'    => $ambilTanggal($request->query('dari')),
             'sampai'  => $ambilTanggal($request->query('sampai')),
-            'status'  => in_array($status, ['berhasil', 'menunggu'], true) ? $status : null,
+            'status'  => in_array($status, ['berhasil', 'menunggu', 'gagal'], true) ? $status : null,
             'nominal' => array_key_exists((string) $nominal, self::RENTANG_NOMINAL) ? $nominal : null,
         ];
     }
