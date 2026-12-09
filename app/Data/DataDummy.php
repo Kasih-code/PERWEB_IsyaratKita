@@ -70,10 +70,10 @@ class DataDummy
     public static function daftarKata(): array
     {
         $kataPerHuruf = [
-            'A' => ['Aku', 'Apa', 'Atas'],
-            'B' => ['Baca', 'Baik', 'Belajar'],
+            'A' => ['Aku', 'Atas'],
+            'B' => ['Baca', 'Belajar'],
             'C' => ['Cari', 'Cantik', 'Cuaca'],
-            'D' => ['Dengar', 'Dingin', 'Di mana'],
+            'D' => ['Dengar', 'Dingin'],
             'E' => ['Enak', 'Emas', 'Ekor'],
             'F' => ['Foto', 'Fokus', 'Fakta'],
             'G' => ['Gembira', 'Gelap', 'Gerak'],
